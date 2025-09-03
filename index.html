@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividades del Personal en Proyectos de Ingeniería de Software</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .nav-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .activity-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            margin: 30px 0;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .activity-section:nth-child(even) {
+            animation-delay: 0.2s;
+        }
+
+        .activity-section:nth-child(odd) {
+            animation-delay: 0.4s;
+        }
+
+        h2 {
+            color: #2c3e50;
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+        }
+
+        h3 {
+            color: #34495e;
+            font-size: 1.4em;
+            margin: 25px 0 15px 0;
+            padding-left: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .description {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            font-size: 1.1em;
+            line-height: 1.8;
+            border-left: 5px solid #667eea;
+        }
+
+        .importance-list, .techniques-list, .types-list, .benefits-list {
+            display: grid;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .list-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .list-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            background: #e8f4fd;
+        }
+
+        .list-item-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .challenges {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 25px;
+        }
+
+        .challenges h4 {
+            color: #d63031;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+
+        .challenge-item {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 3px solid #d63031;
+        }
+
+        .maintenance-subsection {
+            background: #f1f3f4;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 15px;
+            border: 2px solid #667eea;
+        }
+
+        .maintenance-subsection h4 {
+            color: #667eea;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+
+        .icon {
+            font-size: 2em;
+            margin-right: 15px;
+            vertical-align: middle;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .nav-menu {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .activity-section {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Actividades del Personal en Proyectos de Ingeniería de Software</h1>
+            <p class="subtitle">Guía completa sobre las fases del desarrollo de software</p>
+            <nav class="nav-menu">
+                <a href="#requerimientos" class="nav-btn">📋 Obtención de Requerimientos</a>
+                <a href="#analisis" class="nav-btn">🔍 Análisis</a>
+                <a href="#diseno" class="nav-btn">🎨 Diseño</a>
+                <a href="#desarrollo" class="nav-btn">💻 Desarrollo</a>
+                <a href="#pruebas" class="nav-btn">🧪 Pruebas</a>
+                <a href="#despliegue" class="nav-btn">🚀 Despliegue</a>
+                <a href="#mantenimiento" class="nav-btn">🔧 Mantenimiento</a>
+            </nav>
+        </header>
+
+        <section id="requerimientos" class="activity-section">
+            <h2><span class="icon">📋</span>1. Obtención de Requerimientos</h2>
+            
+            <div class="description">
+                La obtención de requerimientos en la ingeniería de software es el proceso de identificar y documentar las necesidades, deseos y limitaciones de los usuarios y otras partes interesadas para crear un sistema que resuelva problemas o cumpla objetivos específicos. Se realiza mediante técnicas como entrevistas, talleres colaborativos, análisis de documentación existente, encuestas y el uso de prototipos.
+            </div>
+
+            <h3>¿Por qué es importante la obtención de requerimientos?</h3>
+            <div class="importance-list">
+                <div class="list-item">
+                    <div class="list-item-title">🏗️ Base del proyecto</div>
+                    Es la fase inicial y crucial, ya que define los cimientos sobre los que se construirá el sistema.
+                </div>
+                <div class="list-item">
+                    <div class="list-item-title">💰 Reducción de costos y errores</div>
+                    Una comprensión clara y completa de lo que se espera desde el principio evita malentendidos y modificaciones costosas durante el desarrollo.
+                </div>
+                <div class="list-item">
+                    <div class="list-item-title">🎯 Alineación de expectativas</div>
+                    Asegura que el software desarrollado satisfaga las necesidades reales de los usuarios y las partes interesadas.
+                </div>
+                <div class="list-item">
+                    <div class="list-item-title">🗺️ Guía para el desarrollo y pruebas</div>
+                    Los requisitos bien definidos son esenciales para el diseño, la arquitectura y la creación de casos de prueba efectivos.
+                </div>
+            </div>
+
+            <h3>Técnicas comunes para la obtención de requerimientos</h3>
+            <div class="techniques-list">
+                <div class="list-item">
+                    <div class="list-item-title">🎤 Entrevistas</div>
+                    Sesiones con los clientes y usuarios para conocer sus perspectivas directas.
+                </div>
+                <div class="list-item">
+                    <div class="list-item-title">📊 Encuestas y cuestionarios</div>
+                    Herramientas para recopilar datos de un grupo amplio de interesados y encontrar requisitos comunes.
+                </div>
+                <div class="list-item">
+                    <div class="list-item-title">🎨 Prototipos y modelado visual</div>
+                    Creación de versiones preliminares o modelos del sistema para que los usuarios puedan visualizarlo y dar retroalimentación.
+                </div>
+                <div class="list-item">
+                    <div class="list-item-title">👁️ Observación</div>
+                    Estudiar las actividades de los usuarios en su entorno natural para entender sus necesidades y problemas.
+                </div>
+            </div>
+        </section>
+
+        <section id="analisis" class="activity-section">
+            <h2><span class="icon">🔍</span>2. Análisis de los Requerimientos</h2>
+            
+            <div class="description">
+                El análisis de requerimientos en ingeniería de software es la fase inicial donde se comprenden, identifican y documentan las necesidades del cliente y los usuarios para un producto de software, definiendo sus características funcionales (qué hará el sistema) y no funcionales (cómo funcionará, como la seguridad o el rendimiento).
+            </div>
+
+            <h3>¿Por qué es importante?</h3>
+            <div class="importance-list">
+                <div class="list-item">
+                    <div class="list-item-title">💡 Aclara las expectativas</div>
+                    Define claramente lo que el software debe hacer, evitando malentendidos y expectativas poco realistas.
+                </div>
+                <div class="list-item">
+                    <div class="list-item-title">🛡️ Previene errores y retrabajos</div>
+                    Al tener una base clara desde el principio, se minimizan los errores en fases posteriores, reduciendo costos y retrasos.
+                </div>
+                <div class="list-item">
+                    <div class="list-item-title">📏 Establece el alcance</div>
+                    Ayuda a definir los límites del proyecto, evitando la "expansión del alcance" (la adición continua de nuevas funciones no planificadas).
+                </div>
+                <div class="list-item">
+                    <div class="list-item-title">🎯 Facilita el diseño y desarrollo</div>
+                    Proporciona un mapa claro para los diseñadores y desarrolladores, asegurando que todos trabajen hacia el mismo objetivo.
+                </div>
+                <div class="list-item">
+                    <div class="list-item-title">⭐ Garantiza la calidad</div>
+                    Asegura que el software cumpla con los requisitos de calidad, como la usabilidad, el rendimiento y la confiabilidad.
+                </div>
+            </div>
+
+            <h3>Tipos de requerimientos</h3>
+            <div class="types-list">
+                <div class="list-item">
+                    <div class="list-item-title">⚙️ Requerimientos Funcionales</div>
+                    Describen las funciones o servicios que el sistema debe proveer y cómo reaccionará a diferentes entradas.
+                </div>
+                <div class="list-item">
+                    <div class="list-item-title">🔒 Requerimientos No Funcionales</div>
+                    Son restricciones de calidad del software, como rendimiento, seguridad, usabilidad, fiabilidad y portabilidad.
+                </div>
+            </div>
+
+            <div class="challenges">
+                <h4>⚠️ Desafíos comunes</h4>
+                <div class="challenge-item">
+                    <strong>Ambigüedad:</strong> Los requerimientos pueden ser poco claros, lo que genera malentendidos.
+                </div>
+                <div class="challenge-item">
+                    <strong>Cambios constantes:</strong> Las expectativas de los stakeholders pueden cambiar durante el proyecto.
+                </div>
+                <div class="challenge-item">
+                    <strong>Conflictos entre partes interesadas:</strong> Las distintas partes pueden tener necesidades contrapuestas, requiriendo negociación.
+                </div>
+            </div>
+        </section>
+
+        <section id="diseno" class="activity-section">
+            <h2><span class="icon">🎨</span>3. Diseño del Software</h2>
+            
+            <div class="description">
+                El diseño de software, dentro de la ingeniería de software, es el proceso de planificar y estructurar la solución a un problema mediante la creación de un "plano" o arquitectura que guiará la creación del programa o aplicación. Este proceso incluye definir los requisitos, diseñar la arquitectura, los módulos, las interfaces de usuario (UI) y las bases de datos.
+            </div>
+
+            <h3>¿Qué abarca el diseño de software?</h3>
+            <div class="importance-list">
+                <div class="list-item">
+                    <div class="list-item-title">🏗️ Definición de la Arquitectura</div>
+                    Se establece la estructura general del software, descomponiéndolo en componentes y módulos más pequeños y definiendo sus interrelaciones.
+                </div>
+                <div class="list-item">
+                    <div class="list-item-title">🖥️ Diseño de Interfaces (UI)</div>
+                    Se define la interfaz de usuario para asegurar que los usuarios puedan interactuar con el software de manera intuitiva y eficiente.
+                </div>
+                <div class="list-item">
+                    <div class="list-item-title">🗄️ Diseño de Bases de Datos</div>
+                    Se planifica la estructura y el modelo de los datos que el software manejará.
+                </div>
+                <div class="list-item">
+                    <div class="list-item-title">📐 Modelado</div>
+                    Se crean representaciones (modelos) de cómo el software funcionará y cómo se estructurarán sus diferentes partes.
+                </div>
+            </div>
+
+            <h3>Componentes clave del proceso de diseño</h3>
+            <div class="techniques-list">
+                <div class="list-item">
+                    <div class="list-item-title">📋 Especificación de Requisitos del Software (ERS)</div>
+                    Se definen claramente las necesidades y funciones que el software debe cumplir.
+                </div>
+                <div class="list-item">
+                    <div class="list-item-title">🛠️ Selección de Metodologías</div>
+                    Se elige una metodología de desarrollo que guíe el proceso de diseño y construcción.
+                </div>
+                <div class="list-item">
+                    <div class="list-item-title">🎯 Creación de Modelos</div>
+                    Se desarrollan modelos que representan la estructura y el comportamiento del sistema.
+                </div>
+            </div>
+        </section>
+
+        <section id="desarrollo" class="activity-section">
+            <h2><span class="icon">💻</span>4. Desarrollo del Software</h2>
+            
+            <div class="description">
+                El desarrollo de software es el proceso integral de crear, diseñar, implementar y mantener programas informáticos y aplicaciones, abarcando desde la concepción de una idea hasta su puesta en marcha y posterior evolución. Implica la escritura de código en lenguajes de programación, la prueba exhaustiva para corregir errores, la documentación para usuarios y un mantenimiento continuo.
+            </div>
+
+            <h3>¿Por qué es importante?</h3>
+            <div class="importance-list">
+                <div class="list-item">
+                    <div class="list-item-title">⚙️ Funcionalidad de dispositivos</div>
+                    Permite que las computadoras y otros dispositivos electrónicos realicen tareas específicas.
+                </div>
+                <div class="list-item">
+                    <div class="list-item-title">📈 Mejora de eficiencia</div>
+                    Mejora la eficiencia de empresas y organizaciones al automatizar y gestionar procesos.
+                </div>
+                <div class="list-item">
+                    <div class="list-item-title">🌐 Soluciones diversas</div>
+                    Crea soluciones para diversas áreas, desde software empresarial hasta aplicaciones móviles y de seguridad.
+                </div>
+            </div>
+
+            <h3>Tipos de software desarrollados</h3>
+            <div class="types-list">
+                <div class="list-item">
+                    <div class="list-item-title">🖥️ Software de sistema</div>
+                    Para el funcionamiento básico de la computadora (ej. sistemas operativos).
+                </div>
+                <div class="list-item">
+                    <div class="list-item-title">🛠️ Software de programación</div>
+                    Herramientas para ayudar a los programadores.
+                </div>
+                <div class="list-item">
+                    <div class="list-item-title">📱 Software de aplicación</div>
+                    Programas que los usuarios utilizan para tareas específicas (ej. reproductores de música, software de seguridad).
+                </div>
+            </div>
+        </section>
+
+        <section id="pruebas" class="activity-section">
+            <h2><span class="icon">🧪</span>5. Pruebas y Aseguramiento de la Calidad del Software</h2>
+            
+            <div class="description">
+                Las pruebas y el aseguramiento de la calidad (QA) del software son procesos que garantizan un producto de software fiable, funcional y libre de errores antes de su lanzamiento, abarcando todo el ciclo de vida de desarrollo.
+            </div>
+
+            <h3>Aseguramiento de la Calidad (SQA)</h3>
+            <div class="importance-list">
+                <div class="list-item">
+                    <div class="list-item-title">🎯 Propósito</div>
+                    Se enfoca en la prevención de problemas y el cumplimiento de estándares de calidad a lo largo de todo el ciclo de desarrollo del software.
+                </div>
+                <div class="list-item">
+                    <div class="list-item-title">🔍 Enfoque</div>
+                    Diseña y planifica el proceso de desarrollo para asegurar que se sigan las mejores prácticas y metodologías.
+                </div>
+                <div class="list-item">
+                    <div class="list-item-title">🎪 Objetivo</div>
+                    Minimizar defectos y mejorar la calidad general del producto de software, identificando posibles fallos antes de que se conviertan en pérdidas.
+                </div>
+            </div>
+
+            <h3>Pruebas de Software</h3>
+            <div class="techniques-list">
+                <div class="list-item">
+                    <div class="list-item-title">🔍 Propósito</div>
+                    Evaluar un producto para encontrar errores (bugs), inconsistencias y defectos, y verificar que se hayan solucionado.
+                </div>
+                <div class="list-item">
+                    <div class="list-item-title">⚡ Enfoque</div>
+                    Ejecutar el software para validar su funcionalidad, rendimiento, seguridad y usabilidad.
+                </div>
+                <div class="list-item">
+                    <div class="list-item-title">📊 Tipos de Pruebas</div>
+                    Incluyen pruebas funcionales, de seguridad, de rendimiento, de usabilidad, de regresión y de compatibilidad. También existen enfoques como las pruebas exploratorias.
+                </div>
+            </div>
+        </section>
+
+        <section id="despliegue" class="activity-section">
+            <h2><span class="icon">🚀</span>6. Despliegue o Puesta en Marcha</h2>
+            
+            <div class="description">
+                El despliegue o puesta en marcha en la ingeniería de software es el proceso de hacer que una aplicación de software esté lista para el uso de los usuarios finales, transfiriendo el código desde el entorno de desarrollo al entorno de producción y configurando la infraestructura, bases de datos y seguridad necesarias.
+            </div>
+
+            <h3>Qué es el despliegue</h3>
+            <div class="importance-list">
+                <div class="list-item">
+                    <div class="list-item-title">🔄 Transición a Producción</div>
+                    Es el paso final para que una aplicación, una vez desarrollada y probada, pase del entorno de desarrollo al entorno de producción, donde los usuarios finales podrán acceder a ella.
+                </div>
+                <div class="list-item">
+                    <div class="list-item-title">⚙️ Preparación para el Uso</div>
+                    Incluye la configuración de servidores, bases de datos, y la implementación de medidas de seguridad y escalabilidad para garantizar un funcionamiento eficiente y continuo.
+                </div>
+            </div>
+
+            <h3>Beneficios del despliegue adecuado</h3>
+            <div class="benefits-list">
+                <div class="list-item">
+                    <div class="list-item-title">✅ Funcionamiento sin problemas</div>
+                    Asegura que las aplicaciones funcionen de manera fluida y efectiva en el entorno de producción.
+                </div>
+                <div class="list-item">
+                    <div class="list-item-title">⏱️ Menores interrupciones</div>
+                    Reduce al mínimo las interrupciones al implementar el software de forma adecuada.
+                </div>
+                <div class="list-item">
+                    <div class="list-item-title">📈 Estabilidad y crecimiento</div>
+                    Mantiene la estabilidad de los programas y permite que sigan creciendo y actualizándose en el futuro.
+                </div>
+            </div>
+        </section>
+
+        <section id="mantenimiento" class="activity-section">
+            <h2><span class="icon">🔧</span>7. Mantenimiento de Software</h2>
+            
+            <div class="description">
+                El mantenimiento de software es un proceso continuo que consiste en modificar, actualizar y optimizar el software después de su entrega para corregir errores, mejorar el rendimiento, adaptar el software a nuevos entornos y añadir nuevas funcionalidades que satisfagan las necesidades del usuario y del negocio.
+            </div>
+
+            <h3>¿Por qué es importante el mantenimiento de software?</h3>
+            <div class="importance-list">
+                <div class="list-item">
+                    <div class="list-item-title">🔧 Corrección de errores</div>
+                    Arreglar problemas y fallos que surgen tras el lanzamiento del software.
+                </div>
+                <div class="list-item">
+                    <div class="list-item-title">⚡ Mejora de rendimiento</div>
+                    Optimizar el software para que funcione de manera más eficiente y rápida.
+                </div>
+                <div class="list-item">
+                    <div class="list-item-title">🔄 Adaptación a nuevos entornos</div>
+                    Modificar el software para que pueda operar en nuevos sistemas operativos, hardware o interfaces.
+                </div>
+                <div class="list-item">
+                    <div class="list-item-title">🔒 Garantizar la seguridad</div>
+                    Aplicar parches y actualizaciones para proteger el software contra amenazas y vulnerabilidades.
+                </div>
+                <div class="list-item">
+                    <div class="list-item-title">📈 Mantener el software relevante</div>
+                    Asegurar que el software se mantenga útil y actualizado en un mercado tecnológico en constante cambio.
+                </div>
+            </div>
+
+            <div class="maintenance-subsection">
+                <h4>7.1 Mantenimiento Correctivo</h4>
+                <div class="description">
+                    El mantenimiento correctivo en ingeniería de software es un proceso reactivo que busca identificar y solucionar errores, fallos o problemas existentes en una aplicación después de su lanzamiento al mercado, con el objetivo de restaurar la funcionalidad y el rendimiento óptimos del sistema.
+                </div>
+                
+                <h5>Importancia del mantenimiento correctivo:</h5>
+                <div class="importance-list">
+                    <div class="list-item">
+                        <div class="list-item-title">🏢 Continuidad del negocio</div>
+                        Minimiza el impacto de los problemas, garantizando que los procesos empresariales no se vean interrumpidos.
+                    </div>
+                    <div class="list-item">
+                        <div class="list-item-title">⭐ Reputación de la marca</div>
+                        Resolver rápidamente los fallos ayuda a mantener la confianza de los usuarios y a mejorar la percepción de la empresa.
+                    </div>
+                    <div class="list-item">
+                        <div class="list-item-title">📊 Retroalimentación para el desarrollo</div>
+                        La identificación de patrones de errores recurrentes puede ser utilizada para mejorar los procesos de desarrollo y prevenir problemas en el futuro.
+                    </div>
+                    <div class="list-item">
+                        <div class="list-item-title">⚙️ Optimización de la funcionalidad</div>
+                        Al corregir fallos, se asegura que el software cumpla con las expectativas y funciones para las que fue diseñado.
+                    </div>
+                </div>
+            </div>
+
+            <div class="maintenance-subsection">
+                <h4>7.2 Mantenimiento Preventivo</h4>
+                <div class="description">
+                    El mantenimiento preventivo de software son las acciones proactivas para anticipar y evitar problemas futuros, garantizando la estabilidad, seguridad y rendimiento del software a lo largo del tiempo. Incluye actualizar sistemas y programas, eliminar programas innecesarios, limpiar archivos temporales, desfragmentar discos, y realizar copias de seguridad periódicas.
+                </div>
+                
+                <h5>¿Por qué es importante?</h5>
+                <div class="importance-list">
+                    <div class="list-item">
+                        <div class="list-item-title">🛡️ Previene fallos</div>
+                        Corrige problemas antes de que ocurran, evitando interrupciones en el uso del software.
+                    </div>
+                    <div class="list-item">
+                        <div class="list-item-title">🔒 Mejora la seguridad</div>
+                        Las actualizaciones y la eliminación de vulnerabilidades protegen contra amenazas.
+                    </div>
+                    <div class="list-item">
+                        <div class="list-item-title">⚡ Optimiza el rendimiento</div>
+                        Al mantener el sistema limpio y organizado, se asegura un funcionamiento más rápido y eficiente.
+                    </div>
+                    <div class="list-item">
+                        <div class="list-item-title">⏳ Prolonga la vida útil</div>
+                        Mantiene el software en óptimas condiciones, alargando su vida útil y protegiendo la inversión tecnológica.
+                    </div>
+                </div>
+            </div>
+
+            <div class="maintenance-subsection">
+                <h4>7.3 Mantenimiento Adaptativo</h4>
+                <div class="description">
+                    El mantenimiento adaptativo de software consiste en realizar modificaciones en una aplicación para que funcione correctamente en un entorno cambiante. Esto se debe a que el entorno de software, que incluye sistemas operativos, hardware, bibliotecas y regulaciones, evoluciona constantemente. El objetivo es asegurar la continuidad operativa del software sin alterar su funcionalidad principal.
+                </div>
+                
+                <h5>¿Por qué es necesario?</h5>
+                <div class="importance-list">
+                    <div class="list-item">
+                        <div class="list-item-title">🌐 Entornos cambiantes</div>
+                        Las plataformas tecnológicas y las regulaciones legales no son estáticas. El software debe adaptarse para seguir funcionando y cumpliendo las normativas vigentes.
+                    </div>
+                    <div class="list-item">
+                        <div class="list-item-title">🔗 Nuevas interacciones</div>
+                        Los usuarios y las organizaciones pueden necesitar que el software interactúe con nuevo hardware, software o servicios de terceros, como las APIs.
+                    </div>
+                </div>
+
+                <h5>Ejemplos comunes de mantenimiento adaptativo:</h5>
+                <div class="techniques-list">
+                    <div class="list-item">
+                        <div class="list-item-title">💻 Cambios en el sistema operativo</div>
+                        Actualizar el software para que sea compatible con una nueva versión de Windows, Linux o un sistema operativo móvil.
+                    </div>
+                    <div class="list-item">
+                        <div class="list-item-title">🔧 Actualizaciones de hardware</div>
+                        Adaptar el software para que funcione correctamente con nuevos tipos de dispositivos o componentes.
+                    </div>
+                    <div class="list-item">
+                        <div class="list-item-title">🔌 Modificaciones en APIs de terceros</div>
+                        Ajustar la aplicación para que utilice las nuevas versiones de APIs de servicios externos con los que se integra.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-radius: 20px; padding: 40px; text-align: center; margin-top: 40px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);">
+            <h3 style="color: #2c3e50; margin-bottom: 20px;">📚 Laboratorio #2 - Ingeniería de Software Aplicada I</h3>
+            <p style="color: #666; font-size: 1.1em; line-height: 1.6;">
+                Esta página web presenta de manera detallada todas las actividades que debe realizar el personal dentro de los proyectos de ingeniería de software, 
+                desde la obtención inicial de requerimientos hasta el mantenimiento continuo del sistema.
+            </p>
+            <p style="color: #667eea; font-weight: 600; margin-top: 20px;">
+                Desarrollado como parte del objetivo de conocer las actividades de desarrollo en proyectos de software
+            </p>
+        </footer>
+    </div>
+
+    <button class="back-to-top" onclick="scrollToTop()" title="Volver al inicio">
+        ↑
+    </button>
+
+    <script>
+        // Smooth scrolling para los enlaces de navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Función para volver al inicio
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Mostrar/ocultar botón de volver al inicio
+        window.addEventListener('scroll', function() {
+            const backToTopBtn = document.querySelector('.back-to-top');
+            if (window.pageYOffset > 300) {
+                backToTopBtn.style.display = 'block';
+            } else {
+                backToTopBtn.style.display = 'none';
+            }
+        });
+
+        // Efecto de animación al hacer scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observar todas las secciones
+        document.querySelectorAll('.activity-section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Efecto hover para los elementos de lista
+        document.querySelectorAll('.list-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateX(10px) scale(1.02)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateX(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
